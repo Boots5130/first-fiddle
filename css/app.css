@@ -107,7 +107,7 @@ details { margin-top: 28px; } summary { padding: 12px 0; cursor: pointer; font-w
   .play { grid-template: auto minmax(0, 1fr) auto / minmax(330px, 1fr) minmax(0, 2fr); gap: 16px 20px; padding: 18px 28px; max-width: 1500px; margin: 0 auto; }
   .play header, .play footer { grid-column: 1 / -1; } .play h1 { font-size: 30px; }
   .play footer { flex-direction: row; justify-content: center; gap: 30px; }
-  .now { justify-content: center; padding: 20px; } .neck { height: min(46vh, 430px); max-width: 40vw; } #what { flex: 0 1 170px; } #what strong { font-size: 40px; }
+  .now { justify-content: center; padding: 20px; } .neck { height: min(46vh, 430px); max-width: 40vw; } #what { flex: 0 1 180px; } #what strong { font-size: 38px; } .now { gap: 16px; }
   .tabs { padding: 24px 26px; } .play .line { --lane: 38px; margin-bottom: 26px; } .play .n { font-size: 22px; border-radius: 18px; } .play .w { font-size: 17px; }
   .desk { grid-template-columns: 340px minmax(0, 1fr); gap: 24px; }
 }

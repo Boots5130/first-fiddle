@@ -34,7 +34,7 @@ function songsPage() {
       if (page === 1) slot.innerHTML = list ? `<h2>From the big tune library</h2><div class="rows">${list}</div>` : `<p class="note">${box.querySelector('.card, .row') ? 'That is all we found.' : 'We could not find that one. New pop songs are not in the free library, but you can tap out any tune yourself.'}</p><a class="btn" href="#make">Make a song</a>`;
       else $('.rows', slot).insertAdjacentHTML('beforeend', list);
       if (page < j.pages) { slot.insertAdjacentHTML('beforeend', '<button id="more" class="btn light">Show more</button>'); $('#more').onclick = () => online(text, page + 1, me); }
-    } catch (e) { if (me !== ticket) return; if (page === 1) slot.innerHTML = ''; slot.insertAdjacentHTML('beforeend', '<p class="note fail">The big tune library needs the internet. Check your connection and search again.</p>'); }
+    } catch (e) { if (me !== ticket) return; if (page === 1) slot.innerHTML = ''; slot.insertAdjacentHTML('beforeend', '<p class="note fail">The big tune library did not answer. Check your internet, then search again.</p>'); }
   }
   const search = () => {
     const text = lastSearch = q.value.trim(), me = ++ticket; clearTimeout(timer);
@@ -113,7 +113,7 @@ async function playPage(id) {
   let gone = false; leave = () => { gone = true; };
   app.innerHTML = '<div class="page"><p class="note">Getting your song…</p></div>';
   let s, bad = '';
-  try { s = await getTune(id); } catch (e) { bad = 'This song needs the internet the first time. Check your connection, then try again.'; }
+  try { s = await getTune(id); } catch (e) { bad = 'The big tune library did not answer. Check your internet, then try again.'; }
   if (gone) return;
   if (!s || !s.tune) { app.innerHTML = `<div class="page"><h1>Oops</h1><p class="note">${bad || 'We could not open that song.'}</p>${bad ? '<button class="btn" id="again">Try again</button>' : ''}<a class="btn light" href="#songs">Back to songs</a></div>`; if (bad) $('#again').onclick = () => playPage(id); return; }
 
