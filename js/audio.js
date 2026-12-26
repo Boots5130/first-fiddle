@@ -35,10 +35,10 @@ const Sound = (() => {
   function hush() { if (!ctx) return; const t = ctx.currentTime; live.forEach(v => { v.g.gain.cancelScheduledValues(t); v.g.gain.setTargetAtTime(0, t, 0.015); v.os.forEach(o => { try { o.stop(t + 0.08); } catch (e) {} }); }); live = []; }
 
   // Pitch by autocorrelation (the McLeod method). Returns hz, or 0 when it is quiet or unclear.
-  function pitch(buf, rate) {
+  function pitch(buf, rate, low = 175) {
     let rms = 0; for (const x of buf) rms += x * x; rms = Math.sqrt(rms / buf.length);
     if (rms < 0.008) return 0;
-    const maxLag = Math.floor(rate / 175), minLag = Math.floor(rate / 1250), N = buf.length - maxLag, d = new Float32Array(maxLag + 1);
+    const maxLag = Math.floor(rate / low), minLag = Math.floor(rate / 1250), N = buf.length - maxLag, d = new Float32Array(maxLag + 1);
     for (let l = 1; l <= maxLag; l++) { let a = 0, m = 0; for (let i = 0; i < N; i++) { const x = buf[i], y = buf[i + l]; a += x * y; m += x * x + y * y; } d[l] = m ? 2 * a / m : 0; }
     const peaks = []; let l = 1; while (l < maxLag && d[l] > 0) l++;
     let best = 0;
@@ -48,7 +48,7 @@ const Sound = (() => {
     return rate / (p + shift);
   }
   let mic = null;
-  async function listen(cb) {
+  async function listen(cb, low) {
     unlisten(); hush(); session('play-and-record'); on();
     if (!navigator.mediaDevices) throw Error('no microphone');
     const me = mic = { cb };
@@ -58,7 +58,7 @@ const Sound = (() => {
     me.stream = stream; me.src = ctx.createMediaStreamSource(stream);
     const an = ctx.createAnalyser(); an.fftSize = 2048; me.src.connect(an);
     const buf = new Float32Array(2048);
-    me.timer = setInterval(() => { an.getFloatTimeDomainData(buf); const f = pitch(buf, ctx.sampleRate); cb(f ? 69 + 12 * Math.log2(f / 440) : null); }, 50);
+    me.timer = setInterval(() => { an.getFloatTimeDomainData(buf); const f = pitch(buf, ctx.sampleRate, low); cb(f ? 69 + 12 * Math.log2(f / 440) : null); }, 50);
   }
   function unlisten() { if (!mic) return; clearInterval(mic.timer); if (mic.src) mic.src.disconnect(); if (mic.stream) mic.stream.getTracks().forEach(t => t.stop()); mic = null; session('playback'); }
   return { on, note, tick, hush, listen, unlisten, pitch, now: () => ctx ? ctx.currentTime : 0 };

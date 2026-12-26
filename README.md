@@ -21,7 +21,8 @@ On a laptop, use the same link. You can also download this repository and double
 
 ## What it does
 
-- **Songs:** 29 built in, from Hot Cross Buns to Drowsy Maggie. Searching also looks through the 23,000+ tunes at [The Session](https://thesession.org).
+- **Songs:** 36 built in, from Hot Cross Buns to Home on the Range. Searching also looks through the 23,000+ tunes at [The Session](https://thesession.org).
+- **Add any song:** open a MIDI file of a pop or country song, or sing the tune, and it turns into tabs.
 - **Play:** shows one note at a time on a picture of the fiddle neck, at Slow, Medium or Fast. Repeat line loops the hard part.
 - **Hear me:** listens through the microphone and waits for you to play the right note.
 - **Learn:** eight tiny lessons. **Tune:** a tuner. **Make:** tap out your own song, or paste ABC notation.
@@ -36,9 +37,11 @@ Plain HTML, CSS and JavaScript, with no build step or dependencies.
 | --- | --- |
 | `js/music.js` | Turns ABC notation into fiddle tabs |
 | `js/songs.js` | The built-in songs |
+| `js/capture.js`, `js/add.js` | Turns MIDI files and singing into tabs |
 | `js/audio.js` | Fiddle sound and microphone note detection |
 | `js/app.js`, `js/art.js` | Screens and pictures |
 | `sw.js` | Makes it work offline |
 | `tests/test.mjs` | Run with `node tests/test.mjs` |
+| `tests/capture.mjs` | Run with `node tests/capture.mjs` |
 
 The built-in tunes are traditional or out of copyright. Tunes from The Session are fetched by your device when you open them, are credited on the page, and stay under [that site's licence](https://github.com/adactio/TheSession-data/blob/main/LICENSE.md). None are stored in this repository.

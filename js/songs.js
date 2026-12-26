@@ -50,6 +50,20 @@
   add('auld', 'Auld Lang Syne', 3, 'A', 'clock', 105, D4, 'A, | D>D D F | E>D E F | D>D F A | B3 B | A>F F D | E>D E F | D>B, B, A, | D3 B | A>F F D | E>D E B | A>F F A | B3 d | A>F F D | E>D E F | D>B, B, A, | D3 |',
     'Should auld ac quaint ance be for got and nev er brought to mind Should auld ac quaint ance be for got and days of auld lang syne For auld _ lang _ syne my dear for auld _ lang _ syne we\'ll take a cup of kind ness yet for auld _ lang _ syne');
 
+  add('camptown', 'Camptown Races', 5, 'E', 'horse', 150, D4, 'A A F A | B A F2 | F E3 | F E3 | A A F A | B A F2 | E2 F E | D4 |',
+    'Camp town la dies sing this song doo dah doo dah Camp town race track five miles long oh doo dah day');
+  add('clementine', 'Oh My Darling, Clementine', 5, 'A', 'hill', 115, G3, 'G/G/ | G D B/B/ | B G G/B/ | d d c/B/ | A2 A/B/ | c c B/A/ | B G G/B/ | A D F/A/ | G2 G/G/ | G D B/B/ | B G G/B/ | d d c/B/ | A2 A/B/ | c c B/A/ | B G G/B/ | A D F/A/ | G2 |',
+    'In a cav ern in a can yon ex ca vat ing for a mine dwelt a min er for ty nin er and his daugh ter Clem en tine Oh my dar ling oh my dar ling oh my dar ling Clem en tine you are lost and gone for ev er dread ful sor ry Clem en tine');
+  add('redriver', 'Red River Valley', 5, 'D', 'river', 130, G4, 'D G | B2 B A | G2 A G | E2 G2- | G2 D G | B2 G B | d2 c B | A4- | A2 d c | B2 B A | G2 A B | d2 c2- | c2 E E | D2 F G | A2 B A | G2 |',
+    'From this val ley they say you are go ing we will miss your bright eyes and sweet smile for they say you are tak ing the sun shine that has bright ened our path way a while');
+  add('range', 'Home on the Range', 5, 'G', 'cactus', 115, G3, 'D | D G A | B2 G/F/ | E c c | c2 c/c/ | d2 G/G/ | G F G | A3- | A2 D | D G A | B2 G/F/ | E c c | c2 c/c/ | B A G | F G A | G3- | G3 | d3 | c2 B/A/ | B3- | B2 D/D/ | G2 G/G/ | G F G | A3- | A2 D | D G A | B2 G/F/ | E c c | c2 c/c/ | B A G | F G A | G2 |',
+    'Oh give me a home where the buf fa lo roam where the deer and the an te lope play where sel dom is heard a dis cour ag ing word and the skies are not cloud y all day Home home on the range where the deer and the an te lope play where sel dom is heard a dis cour ag ing word and the skies are not cloud y all day');
+  add('auralee', 'Aura Lee', 5, 'A', 'heart', 100, G4, 'D G F G | A E A2 | G F E F | G4 | D G F G | A E A2 | G F E F | G4 | B B B2 | B B B2 | B A G A | B4 | B B c B | A E A2 | G F B>A | G4 |',
+    'As the black bird in the spring neath the wil low tree sat and piped I heard him sing sing ing Au ra Lee Au ra Lee Au ra Lee maid with gold en hair sun shine came a long with thee swal lows in the air');
+  add('bonnie', 'My Bonnie', 5, 'D', 'boat', 140, G3, 'D | B A G | A G E | D B,2- | B,2 D | B A G | G F G | A3- | A2 D | B A G | A G E | D B,2- | B,2 D | E A G | F E F | G3- | G3 |',
+    'My Bon nie lies o ver the o cean my Bon nie lies o ver the sea my Bon nie lies o ver the o cean oh bring back my Bon nie to me');
+  add('risingsun', 'House of the Rising Sun', 5, 'E', 'sun', 130, 'M:3/4\nL:1/4\nK:Em', 'E | E2 F | G2 B | A2 E | E3- | E2 e | e2 e | d2 B | B3- | B2 e | e2 e | B2 A | G2 E | E3- | E2 E | E2 E | D2 E | E3- | E2 |');
+
   const J = 'M:6/8\nL:1/8\nK:', R = 'M:4/4\nL:1/8\nK:';
   add('scarborough', 'Scarborough Fair', 4, 'G', 'flower', 110, 'M:3/4\nL:1/4\nK:Ddor', 'D2 D | A2 A | E>F E | D3 | z A c | d2 c | A B G | A3 | z z d | d2 d | c2 A | A G F | E C2 | D2 A | G2 F | E D C | D3 |',
     'Are you go ing to Scar bor ough Fair pars ley sage rose ma ry and thyme re mem ber me to one who lives there she once was a true love of mine');

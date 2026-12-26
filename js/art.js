@@ -31,6 +31,11 @@ const Art = (() => {
     fiddle: `<path d="M32 26c-12 0-14 9-10 15-12 16 2 20 10 20s22-4 10-20c4-6 2-15-10-15z" fill="${O}"/><path d="M32 4v40" stroke="${W}" stroke-width="5" stroke-linecap="round"/><path d="M25 49h14" stroke="${W}" stroke-width="4"/>`,
     medal: `<path d="M18 4h12l6 22H26zM46 4H34l-6 22h10z" fill="${W}"/><circle cx="32" cy="42" r="17" fill="${Y}"/><path d="M32 31l3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1z" fill="${O}"/>`,
     zzz: `<path d="M8 32h20L8 56h20M34 18h14L34 36h14M50 6h9L50 17h9" fill="none" stroke="${K}" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>`,
+    horse: `<path d="M14 58c0-16 6-20 8-30L12 34l-6-8L24 10l4-6 4 6c16 4 22 22 22 48z" fill="${K}"/><circle cx="26" cy="20" r="2.5" fill="${W}"/>`,
+    hill: `<path d="M2 56L24 16l12 20 8-10 18 30z" fill="${K}"/><path d="M24 16l-7 13 7 4 6-7z" fill="${W}"/>`,
+    river: `<path d="M26 4c20 10-20 18 0 28s-14 18-10 28h30c4-12 12-18-6-28s16-18-4-28z" fill="#9CD67A"/><circle cx="54" cy="12" r="7" fill="${Y}"/>`,
+    cactus: `<path d="M32 58V12M32 40H16V24M32 34h16V18" fill="none" stroke="#9CD67A" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>`,
+    heart: `<path d="M32 56C-6 32 12 4 32 20 52 4 70 32 32 56z" fill="#B3261E"/>`,
     note: `<path d="M24 46V12l28-6v34" fill="none" stroke="${W}" stroke-width="6"/><circle cx="17" cy="47" r="9" fill="${W}"/><circle cx="45" cy="41" r="9" fill="${W}"/>`,
   };
   const pic = n => `<svg aria-hidden="true" viewBox="0 0 64 64">${pics[n] || pics.note}</svg>`;
@@ -38,7 +43,7 @@ const Art = (() => {
     back: '<path d="M15 5l-7 7 7 7"/>', prev: '<path d="M15 5l-7 7 7 7"/>', next: '<path d="M9 5l7 7-7 7"/>',
     search: '<circle cx="10" cy="10" r="6"/><path d="M15 15l6 6"/>', loop: '<path d="M4 12V9a3 3 0 0 1 3-3h12M15 2l4 4-4 4M20 12v3a3 3 0 0 1-3 3H5M9 22l-4-4 4-4"/>',
     mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>', undo: '<path d="M8 5L3 10l5 5M3 10h11a6 6 0 0 1 0 12h-3"/>', bin: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
-    play: '<path d="M6 4l14 8-14 8z" fill="currentColor"/>', stop: '<path d="M7 5v14M17 5v14" stroke-width="5"/>',
+    plus: '<path d="M12 4v16M4 12h16"/>', play: '<path d="M6 4l14 8-14 8z" fill="currentColor"/>', stop: '<path d="M7 5v14M17 5v14" stroke-width="5"/>',
   };
   const icon = (n, z = 26) => `<svg aria-hidden="true" width="${z}" height="${z}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${paths[n]}</svg>`;
 

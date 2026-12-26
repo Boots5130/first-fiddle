@@ -12,6 +12,7 @@ let lastSearch = '';
 function songsPage() {
   app.innerHTML = `<div class="page"><h1>Pick a song</h1>
     <label class="search">${Art.icon('search')}<input id="q" type="search" placeholder="Find any song" aria-label="Find any song" autocomplete="off" value="${esc(lastSearch)}"></label>
+    <a class="bring" href="#add">${Art.icon('plus', 30)}<span><b>Add any song</b>Pop, country, your favourite</span></a>
     <div id="results"></div></div>`;
   const q = $('#q'), box = $('#results'); let timer, ticket = 0;
   const done = store.get('done', {}), mine = store.get('mine', []);
@@ -21,7 +22,7 @@ function songsPage() {
   const grid = (h, list) => list ? `<h2>${h}</h2><div class="cards">${list}</div>` : '';
   const home = () => {
     const by = n => Songs.list.filter(s => s.level === n).map(card).join('');
-    box.innerHTML = grid('My songs', mineCards(mine)) + grid('Start here', by(1)) + grid('Next', by(2)) + grid('A bit harder', by(3)) + grid('Real fiddle tunes', by(4)) + `<h2>Try finding</h2><div class="chips left">${Songs.TRY.map(t => `<button class="chip">${t}</button>`).join('')}</div>`;
+    box.innerHTML = grid('My songs', mineCards(mine)) + grid('Start here', by(1)) + grid('Country and folk', by(5)) + grid('Next', by(2)) + grid('A bit harder', by(3)) + grid('Real fiddle tunes', by(4)) + `<h2>Try finding</h2><div class="chips left">${Songs.TRY.map(t => `<button class="chip">${t}</button>`).join('')}</div>`;
     $$('.chips .chip', box).forEach(b => b.onclick = () => { q.value = b.textContent; scrollTo(0, 0); search(); });
   };
   async function online(text, page, me) {
@@ -31,13 +32,14 @@ function songsPage() {
       const j = await ask(`${API}search?format=json&perpage=20&page=${page}&q=${encodeURIComponent(text)}`); if (me !== ticket) return;
       const more = $('#more'); if (more) more.remove();
       const list = (j.tunes || []).map(t => row({ id: 's' + (+t.id), title: t.name, type: t.type })).join('');
-      if (page === 1) slot.innerHTML = list ? `<h2>From the big tune library</h2><div class="rows">${list}</div>` : `<p class="note">${box.querySelector('.card, .row') ? 'That is all we found.' : 'We could not find that one. New pop songs are not in the free library, but you can tap out any tune yourself.'}</p><a class="btn" href="#make">Make a song</a>`;
+      if (page === 1) slot.innerHTML = list ? `<h2>From the big tune library</h2><div class="rows">${list}</div>` : `<p class="note">${box.querySelector('.card, .row') ? 'That is all we found.' : 'Pop and country hits are not in the free library. You can add yours with the green button.'}</p>`;
       else $('.rows', slot).insertAdjacentHTML('beforeend', list);
       if (page < j.pages) { slot.insertAdjacentHTML('beforeend', '<button id="more" class="btn light">Show more</button>'); $('#more').onclick = () => online(text, page + 1, me); }
     } catch (e) { if (me !== ticket) return; if (page === 1) slot.innerHTML = ''; slot.insertAdjacentHTML('beforeend', '<p class="note fail">The big tune library did not answer. Check your internet, then search again.</p>'); }
   }
   const search = () => {
     const text = lastSearch = q.value.trim(), me = ++ticket; clearTimeout(timer);
+    $('.bring').href = '#add' + (text ? '/' + encodeURIComponent(text) : ''); $('.bring b').textContent = text ? `Add “${text}”` : 'Add any song';
     if (!text) return home();
     const hit = s => text.toLowerCase().split(/\s+/).every(w => s.title.toLowerCase().includes(w));
     const list = mineCards(mine.filter(hit)) + Songs.list.filter(hit).map(card).join('');
@@ -54,7 +56,7 @@ async function getTune(id) {
   if (built) return { title: built.title, bpm: built.bpm, tune: Music.load(built.abc) };
   if (id[0] === 'm') {
     const m = store.get('mine', []).find(x => x.id === id);
-    return m && { title: m.title, bpm: 120, tune: m.abc ? Music.load(m.abc) : fromNotes(m.notes) };
+    return m && { title: m.title, bpm: m.bpm || 120, tune: m.abc ? Music.load(m.abc) : fromNotes(m.notes, m.bar, !!m.bar) };
   }
   if (!/^s\d+$/.test(id)) return null;
   const seen = store.get('seen', {}); let t = seen[id];
@@ -68,9 +70,16 @@ async function getTune(id) {
   const bpm = { reel: 170, hornpipe: 150, barndance: 150, jig: 165, slide: 165, 'slip jig': 160, waltz: 125, mazurka: 125, polka: 120 }[t.type] || 130;
   return { title: t.name, bpm, tune: Music.fromSession(t, t.type), credit: 'https://thesession.org/tunes/' + id.slice(1) };
 }
-function fromNotes(notes) { // [[midi or null, beats]] in bars of 4
+function fromNotes(notes, bar = 4, split) { // [[midi or null, beats]]; split carries a note over the bar line instead of overfilling the bar
   const bars = [[]]; let n = 0;
-  notes.forEach(([midi, beats]) => { if (n >= 4) { bars.push([]); n = 0; } bars[bars.length - 1].push({ midi, beats }); n += beats; });
+  notes.forEach(([midi, beats]) => {
+    let hold = false;
+    while (beats > 0.001) {
+      if (n >= bar - 0.001) { bars.push([]); n = 0; }
+      const b = split ? Math.min(beats, bar - n) : beats;
+      bars[bars.length - 1].push(hold && midi !== null ? { midi, beats: b, hold } : { midi, beats: b }); n += b; beats -= b; hold = true;
+    }
+  });
   return Music.fit({ meter: [4, 4], bars });
 }
 
@@ -291,11 +300,11 @@ function makePage() {
 /* ---------- Moving between screens ---------- */
 function route() {
   leave(); leave = () => {};
-  const [page, arg] = (location.hash.slice(1) || 'songs').split('/');
+  const [page, ...rest] = (location.hash.slice(1) || 'songs').split('/'), arg = rest.join('/');
   document.body.classList.toggle('playing', page === 'play');
-  $$('#nav a').forEach(a => a.getAttribute('href') === '#' + page ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  $$('#nav a').forEach(a => a.getAttribute('href') === '#' + (page === 'add' ? 'songs' : page) ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   scrollTo(0, 0);
-  ({ play: () => playPage(arg || ''), learn: () => learnPage(arg), tune: tunePage, make: makePage }[page] || songsPage)();
+  ({ play: () => playPage(arg || ''), learn: () => learnPage(arg), tune: tunePage, make: makePage, add: () => addPage(arg) }[page] || songsPage)();
 }
 addEventListener('hashchange', route); route();
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js');

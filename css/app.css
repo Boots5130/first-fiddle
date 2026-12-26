@@ -39,6 +39,10 @@ i { font-style: normal; font-size: .7em; margin-left: 1px; }
 .search:focus-within { box-shadow: 0 0 0 4px var(--ink); }
 .search input { flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: none; font-size: 20px; }
 .search input::placeholder, #name::placeholder, #abc::placeholder { color: #56607A; opacity: 1; }
+.bring { display: flex; align-items: center; gap: 16px; margin-top: 12px; padding: 14px 22px; border-radius: 30px; background: var(--go); color: #fff; text-decoration: none; line-height: 1.2; } .bring svg { flex: none; } .bring span { min-width: 0; overflow-wrap: anywhere; } .bring b { display: block; font-size: 22px; font-weight: 600; }
+.hide { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; } .hide:focus-visible { outline: 0; } label:has(+ .hide:focus-visible) { outline: 4px solid var(--ink); outline-offset: 3px; }
+.add > p { margin-top: 6px; font-size: 20px; } .ways { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 12px; margin-top: 14px; } .ways section { display: flex; flex-direction: column; gap: 10px; padding: 20px; border-radius: 28px; background: var(--paper); } .ways h2 { margin: 0; font-size: 25px; } .ways .btn.light { background: var(--ground); } .ways label { cursor: pointer; } .heard:empty { display: none; } .heard { text-align: center; font-size: 20px; font-weight: 600; }
+#made { scroll-margin-top: 12px; } #made .tabs { max-height: 330px; margin: 12px 0 16px; } #made .btn { min-height: 72px; border-radius: 36px; }
 #results > .cards:first-child { margin-top: 20px; }
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
 .card { display: flex; flex-direction: column; border-radius: 24px; overflow: hidden; background: var(--paper); color: var(--ink); text-decoration: none; }
